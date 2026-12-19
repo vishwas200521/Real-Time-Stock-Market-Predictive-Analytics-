@@ -1,42 +1,447 @@
-/* Background */
-.stApp{
-    background-color:#0E1117;
-    color:white;
+/* ======================================================================
+   REAL-TIME STOCK MARKET PREDICTIVE ANALYTICS - UI/UX STYLESHEET v3.0
+   Aesthetics: Modern Dark Glassmorphism · High-Contrast · User-Friendly
+   ====================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+:root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --bg-primary: #070B14;
+    --bg-secondary: #0E1526;
+    --bg-card: rgba(15, 23, 42, 0.72);
+    --bg-card-hover: rgba(25, 36, 58, 0.88);
+
+    --accent-cyan: #00D4FF;
+    --accent-blue: #3B82F6;
+    --accent-purple: #8B5CF6;
+
+    --bull-green: #10B981;
+    --bull-green-bg: rgba(16, 185, 129, 0.14);
+    --bear-red: #EF4444;
+    --bear-red-bg: rgba(239, 68, 68, 0.14);
+    --amber-gold: #FBBF24;
+
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-cyan-glow: rgba(0, 212, 255, 0.28);
+    --shadow-main: 0 12px 32px -6px rgba(0, 0, 0, 0.55);
+    --shadow-cyan: 0 0 24px rgba(0, 212, 255, 0.12);
 }
 
-/* KPI Cards */
-div[data-testid="metric-container"]{
-    background:#1F2937;
-    border:1px solid #374151;
-    padding:20px;
-    border-radius:15px;
-    box-shadow:0px 5px 15px rgba(0,0,0,.4);
+/* ================= Global Page & Layout ================= */
+html, body, [data-testid="stAppViewContainer"] {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background-color: var(--bg-primary) !important;
 }
 
-/* Sidebar */
-section[data-testid="stSidebar"]{
-    background:#111827;
+.stApp {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(0, 212, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, #090F1E 0%, #060911 100%) !important;
 }
 
-/* Headings */
-h1,h2,h3{
-    color:#00D4FF;
+.block-container {
+    padding-top: 1.6rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1440px !important;
 }
 
-/* Dataframe */
-[data-testid="stDataFrame"]{
-    border-radius:10px;
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header[data-testid="stHeader"] {
+    background: transparent !important;
 }
 
-/* Buttons */
-.stButton>button{
-    border-radius:10px;
-    background:#2563EB;
-    color:white;
+/* Custom Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+/* ================= Header & Ticker Banner ================= */
+.ticker-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 22px 28px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 35, 58, 0.78) 100%);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border-cyan-glow);
+    border-radius: 18px;
+    box-shadow: var(--shadow-main), var(--shadow-cyan);
+    position: relative;
+    overflow: hidden;
 }
 
-.stDownloadButton>button{
-    border-radius:10px;
-    background:#059669;
-    color:white;
+.ticker-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-purple));
+}
+
+.ticker-left-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ticker-symbol-badge {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.14), rgba(59, 130, 246, 0.12));
+    border: 1px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 16px rgba(0, 212, 255, 0.18);
+}
+
+.ticker-title-box h1 {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #FFFFFF 0%, #E2E8F0 55%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.4px;
+    line-height: 1.2;
+}
+
+.ticker-title-box p {
+    margin: 5px 0 0 0;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 400;
+}
+
+.ticker-right-metrics {
+    text-align: right;
+}
+
+.ticker-price-large {
+    font-family: var(--font-mono);
+    font-size: 2.15rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.1;
+}
+
+.ticker-change-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-top: 6px;
+}
+
+.ticker-change-pill.bull {
+    background: var(--bull-green-bg);
+    color: var(--bull-green);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.ticker-change-pill.bear {
+    background: var(--bear-red-bg);
+    color: var(--bear-red);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.live-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse-dot 2s infinite;
+}
+
+.live-status-dot.active { background: var(--bull-green); box-shadow: 0 0 8px var(--bull-green); }
+.live-status-dot.offline { background: var(--amber-gold); box-shadow: 0 0 8px var(--amber-gold); }
+
+@keyframes pulse-dot {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.25); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+@media (max-width: 768px) {
+    .ticker-right-metrics { text-align: left; }
+    .ticker-title-box h1 { font-size: 1.3rem; }
+}
+
+/* ================= KPI Metric Cards ================= */
+div[data-testid="stMetric"] {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    padding: 16px 18px;
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-cyan-glow);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 14px rgba(0, 212, 255, 0.14);
+    background: var(--bg-card-hover);
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--text-secondary) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #FFFFFF !important;
+    font-family: var(--font-mono) !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+}
+
+div[data-testid="stMetricDelta"] {
+    font-family: var(--font-mono) !important;
+    font-weight: 600 !important;
+    font-size: 0.82rem !important;
+}
+
+/* ================= Sidebar Styling ================= */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0B1120 0%, #070B14 100%) !important;
+    border-right: 1px solid var(--border-glass) !important;
+}
+
+section[data-testid="stSidebar"] .stMarkdown h2,
+section[data-testid="stSidebar"] .stMarkdown h3 {
+    border-left: none !important;
+    padding-left: 0 !important;
+    color: var(--text-primary) !important;
+    font-size: 1.05rem !important;
+}
+
+section[data-testid="stSidebar"] input,
+section[data-testid="stSidebar"] div[data-baseweb="select"] {
+    background-color: #131C31 !important;
+    border-color: var(--border-glass) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+}
+
+/* ================= Segmented Tab Bar Styling ================= */
+div[data-testid="stTabs"] > div[role="tablist"] {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    padding: 6px;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+button[data-baseweb="tab"] {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    padding: 10px 16px !important;
+    color: var(--text-secondary) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease !important;
+}
+
+button[data-baseweb="tab"]:hover {
+    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.16), rgba(59, 130, 246, 0.14)) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--border-cyan-glow) !important;
+    box-shadow: 0 4px 12px rgba(0, 212, 255, 0.14) !important;
+}
+
+div[data-testid="stTabs"] div[data-baseweb="tab-highlight"] {
+    display: none !important;
+}
+
+/* ================= Section Headings ================= */
+h1, h2, h3, h4 {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.25px;
+}
+
+h2, h3 {
+    border-left: 3px solid var(--accent-cyan);
+    padding-left: 12px;
+    margin-top: 14px !important;
+    margin-bottom: 12px !important;
+}
+
+/* ================= Custom Glass Cards (Signals, Guides, News, Bull/Bear) ================= */
+.signal-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 20px 24px;
+    border: 1px solid var(--border-glass);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.signal-badge {
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.signal-strong-buy { background: rgba(16, 185, 129, 0.22); color: #34D399; border: 1px solid #10B981; }
+.signal-buy        { background: rgba(16, 185, 129, 0.14); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.5); }
+.signal-neutral    { background: rgba(251, 191, 36, 0.15); color: #FCD34D; border: 1px solid #FBBF24; }
+.signal-sell       { background: rgba(239, 68, 68, 0.15);  color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.5); }
+.signal-strong-sell{ background: rgba(239, 68, 68, 0.25);  color: #F87171; border: 1px solid #EF4444; }
+
+.guide-banner {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(59, 130, 246, 0.05));
+    border: 1px solid rgba(0, 212, 255, 0.22);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    color: #E2E8F0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.guide-banner strong {
+    color: var(--accent-cyan);
+}
+
+.news-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.news-card:hover {
+    border-color: var(--border-cyan-glow);
+    transform: translateX(3px);
+}
+
+.news-card a {
+    color: #F8FAFC !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: 0.96rem;
+}
+
+.news-card a:hover {
+    color: var(--accent-cyan) !important;
+}
+
+.news-meta {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.thesis-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 16px 20px;
+    border: 1px solid var(--border-glass);
+    height: 100%;
+}
+
+.thesis-card.bull { border-top: 3px solid var(--bull-green); }
+.thesis-card.bear { border-top: 3px solid var(--bear-red); }
+
+/* ================= Buttons, Expanders & Inputs ================= */
+.stButton > button {
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #2563EB 0%, #00D4FF 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    font-weight: 600 !important;
+    padding: 8px 16px !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important;
+    transition: transform 0.15s ease, filter 0.15s ease !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px) !important;
+    filter: brightness(1.12) !important;
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.36) !important;
+}
+
+.stDownloadButton > button {
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #059669 0%, #10B981 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28) !important;
+}
+
+.stDownloadButton > button:hover {
+    transform: translateY(-2px) !important;
+    filter: brightness(1.12) !important;
+}
+
+details[data-testid="stExpander"] {
+    background: rgba(15, 23, 42, 0.62) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 14px !important;
+}
+
+/* ================= DataFrames & Alerts ================= */
+[data-testid="stDataFrame"] {
+    background: var(--bg-card) !important;
+    border-radius: 14px !important;
+    border: 1px solid var(--border-glass) !important;
+    overflow: hidden !important;
+}
+
+div[data-testid="stAlert"] {
+    border-radius: 14px !important;
+    border: 1px solid var(--border-glass) !important;
+}
+
+hr {
+    border-color: var(--border-glass) !important;
+    margin: 20px 0 !important;
 }
